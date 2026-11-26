@@ -2,67 +2,55 @@
 
 @layer components {
 
+// Compact header: who you are + four numbers. Kept short so the Upgrade flow starts above the fold.
 .hero {
   position: relative; overflow: hidden;
-  padding-block: clamp(28px, 4.5vw, 64px) clamp(24px, 3vw, 40px);
+  padding-block: clamp(18px, 2.2vw, 32px);
   background:
-    radial-gradient(1200px 600px at 85% 20%, #3a0d17 0%, transparent 60%),
-    radial-gradient(900px 500px at 10% 100%, #141a26 0%, transparent 60%),
-    $bg;
+    radial-gradient(900px 340px at 92% 0%, rgba(255, 46, 77, .16) 0%, transparent 70%),
+    linear-gradient(180deg, #101016, $bg);
+  border-bottom: 1px solid $line;
 
   .top {
-    display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center;
-    @include md { grid-template-columns: 1fr; }
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: 16px clamp(24px, 3vw, 56px); align-items: center;
+    @media (max-width: 1180px) { grid-template-columns: 1fr; }
   }
   h1 {
-    font-size: clamp(42px, 5.2vw, 68px); margin: 0 0 16px;
-    .you, .vs { display: block; }
+    font-size: clamp(28px, 2.5vw, 48px); margin: 0 0 8px;
+    @media (min-width: 1181px) { white-space: nowrap; }
+    .you, .vs { display: inline; }
+    .you { margin-right: .28em; }
     .vs { color: $ink; }
   }
-  p { color: #c9c9d2; max-width: 54ch; margin: 0; font-size: 17px; }
-}
-
-// the upgrade cards, as colour-coded pills under the headline
-.cchips {
-  display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px;
-}
-.cchip {
-  display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px 5px 9px; border-radius: 999px;
-  font: 700 14px/1 var(--font-sans); white-space: nowrap;
-  background: color-mix(in srgb, var(--c) 14%, transparent);
-  border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
-  i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
-  small { font-weight: 500; color: $mute; font-size: 12px; }
-}
-
-.fan {
-  position: relative; height: clamp(220px, 28vw, 380px);
-  margin-bottom: 18px; // keep the cards' shadows off the stat boxes
-  @include md { height: 200px; max-width: 560px; }
-  @include sm { display: none; } // phones: content first
-  img {
-    position: absolute; bottom: 0; width: 30%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, .6); border: 1px solid rgba(255, 255, 255, .08);
-    transform-origin: 50% 120%; transition: transform .5s $ease;
+  p { color: #b9b9c4; max-width: 62ch; margin: 0; font-size: 15px; line-height: 1.5; }
+  @media (max-width: 1500px) { #heroP { display: none; } } // the stats and the tab's own intro say it
+  @include sm {
+    h1 { font-size: 30px; .you, .vs { display: block; } }
+    #heroP { display: none; }
   }
-  &:hover img { transform: var(--t) translateY(-8px); }
+}
+.hero-btns {
+  margin: 14px 0 0;
+  @include sm { display: none; } // the tabs already cover both
 }
 
 .stats {
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px;
-  background: $line; border: 1px solid $line; border-radius: 14px; overflow: hidden;
-  margin-top: clamp(22px, 3vw, 36px);
+  background: $line; border: 1px solid $line; border-radius: $radius; overflow: hidden;
   @include md { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .stat {
-  background: $bg2; padding: 16px 20px;
-  b { display: block; font: 900 clamp(32px, 3.6vw, 48px)/1 var(--font-display); }
-  span { color: $mute; font-size: 14px; display: block; margin-top: 6px; line-height: 1.35; }
-  @include sm { padding: 14px; span { font-size: 13px; } }
+  background: rgba(19, 19, 24, .92); padding: 14px 18px;
+  b { display: block; font: 900 clamp(28px, 2.4vw, 40px)/1 var(--font-display); }
+  span { color: $mute; font-size: 13px; display: block; margin-top: 6px; line-height: 1.35; }
+  @include sm {
+    padding: 10px 12px; b { font-size: 26px; } span { font-size: 12px; }
+    &:nth-child(n+3) { display: none; } // phones: the two numbers that matter, then straight to the tabs
+  }
 }
 
 .edited {
-  display: none; margin-top: 14px !important; font-size: 14px !important; color: $gold !important;
+  display: none; margin-top: 10px !important; font-size: 14px !important; color: $gold !important;
   &.on { display: block; }
   button { background: none; border: 0; color: $gold; text-decoration: underline; cursor: pointer; padding: 0; }
 }

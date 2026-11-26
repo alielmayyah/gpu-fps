@@ -50,8 +50,15 @@ const gameRows = await pool(gameSlugs, 5, async slug => {
     gw: num(h, 'gpuWeight'), cw: num(h, 'cpuWeight'), rec: num(h, 'recommendedGpuScore'), cap: num(h, 'fpsCap'), ceil: num(h, 'cpuFpsCeiling') };
 });
 
-// 4. write public/checkfps.js  (CheckFPS doesn't publish VRAM, so desktop cards get it from this list)
-const VRAM = {'rtx-5090':32,'rtx-5080':16,'rtx-5070-ti':16,'rtx-5070':12,'rtx-5060-ti':16,'rtx-5060-ti-8gb':8,'rtx-5060':8,'rtx-5050':8,'rtx-4090':24,'rtx-4080-super':16,'rtx-4080':16,'rtx-4070-ti-super':16,'rtx-4070-ti':12,'rtx-4070-super':12,'rtx-4070':12,'rtx-4060-ti-16gb':16,'rtx-4060-ti':8,'rtx-4060':8,'rtx-3090-ti':24,'rtx-3090':24,'rtx-3080-ti':12,'rtx-3080-12gb':12,'rtx-3080':10,'rtx-3070-ti':8,'rtx-3070':8,'rtx-3060-ti':8,'rtx-3060-ti-gddr6x':8,'rtx-3060':12,'rtx-3050':8,'rtx-3050-6gb':6,'rtx-2080-ti':11,'rtx-2080-super':8,'rtx-2080':8,'rtx-2070-super':8,'rtx-2070':8,'rtx-2060-super':8,'rtx-2060':6,'rtx-2060-12gb':12,'gtx-1660-super':6,'gtx-1660-ti':6,'gtx-1660':6,'gtx-1650-super':4,'gtx-1650':4,'gtx-1080-ti':11,'gtx-1080':8,'gtx-1070-ti':8,'gtx-1070':8,'gtx-1060-6gb':6,'gtx-1050-ti':4,'gtx-980-ti':6,'rtx-titan':24,'titan-xp':12,'titan-x-pascal':12,'rx-9070-xt':16,'rx-9070':16,'rx-9070-gre':12,'rx-9060-xt-16gb':16,'rx-9060-xt-8gb':8,'rx-7900-xtx':24,'rx-7900-xt':20,'rx-7900-gre':16,'rx-7800-xt':16,'rx-7700-xt':12,'rx-7600-xt':16,'rx-7600':8,'rx-6950-xt':16,'rx-6900-xt':16,'rx-6800-xt':16,'rx-6800':16,'rx-6750-xt':12,'rx-6700-xt':12,'rx-6700':10,'rx-6650-xt':8,'rx-6600-xt':8,'rx-6600':8,'rx-5700-xt':8,'rx-5700':8,'rx-5600-xt':6,'rx-590':8,'rx-580-8gb':8,'rx-vega-64':8,'arc-a770':16,'arc-a750':8,'arc-a580':8,'arc-b580':12,'arc-b570':10};
+// 4. write public/checkfps.js  (CheckFPS doesn't publish VRAM, so known configurations use this list)
+const VRAM = {'rtx-5090':32,'rtx-5080':16,'rtx-5070-ti':16,'rtx-5070':12,'rtx-5060-ti':16,'rtx-5060-ti-8gb':8,'rtx-5060':8,'rtx-5050':8,'rtx-4090':24,'rtx-4080-super':16,'rtx-4080':16,'rtx-4070-ti-super':16,'rtx-4070-ti':12,'rtx-4070-super':12,'rtx-4070':12,'rtx-4060-ti-16gb':16,'rtx-4060-ti':8,'rtx-4060':8,'rtx-4050-laptop':6,'rtx-3090-ti':24,'rtx-3090':24,'rtx-3080-ti':12,'rtx-3080-12gb':12,'rtx-3080':10,'rtx-3070-ti':8,'rtx-3070':8,'rtx-3060-ti':8,'rtx-3060-ti-gddr6x':8,'rtx-3060':12,'rtx-3050':8,'rtx-3050-6gb':6,'rtx-2080-ti':11,'rtx-2080-super':8,'rtx-2080':8,'rtx-2070-super':8,'rtx-2070':8,'rtx-2060-super':8,'rtx-2060':6,'rtx-2060-12gb':12,'gtx-1660-super':6,'gtx-1660-ti':6,'gtx-1660':6,'gtx-1650-super':4,'gtx-1650':4,'gtx-1080-ti':11,'gtx-1080':8,'gtx-1070-ti':8,'gtx-1070':8,'gtx-1060-6gb':6,'gtx-1050-ti':4,'gtx-980-ti':6,'rtx-titan':24,'titan-xp':12,'titan-x-pascal':12,'rx-9070-xt':16,'rx-9070':16,'rx-9070-gre':12,'rx-9060-xt-16gb':16,'rx-9060-xt-8gb':8,'rx-7900-xtx':24,'rx-7900-xt':20,'rx-7900-gre':16,'rx-7800-xt':16,'rx-7700-xt':12,'rx-7600-xt':16,'rx-7600':8,'rx-6950-xt':16,'rx-6900-xt':16,'rx-6800-xt':16,'rx-6800':16,'rx-6750-xt':12,'rx-6700-xt':12,'rx-6700':10,'rx-6650-xt':8,'rx-6600-xt':8,'rx-6600':8,'rx-5700-xt':8,'rx-5700':8,'rx-5600-xt':6,'rx-590':8,'rx-580-8gb':8,'rx-vega-64':8,'arc-a770':16,'arc-a750':8,'arc-a580':8,'arc-b580':12,'arc-b570':10,
+  'rtx-4090-laptop':16,
+  'rtx-4080-laptop':12,
+  'rtx-5090-laptop':24,
+  'rtx-5080-laptop':16,
+  'rtx-5070-ti-laptop':12,
+  'rtx-5070-laptop':8
+};
 const isLaptop = s => /laptop|\d+m\b|\d+s\b|-m-|7900m|6\d00m|7\d00[ms]/i.test(s);
 const today = new Date().toISOString().slice(0, 10);
 const rows = a => a.map(x => '  ' + JSON.stringify(x)).join(',\n');

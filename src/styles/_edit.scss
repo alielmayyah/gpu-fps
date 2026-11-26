@@ -15,10 +15,10 @@
 
 .btn {
   background: $ink; color: #111; border: 0; border-radius: 999px; padding: 0 18px; min-height: 40px;
-  font-weight: 700; cursor: pointer; transition: transform .15s;
-  &:hover { transform: translateY(-1px); }
-  &.ghost { background: none; color: $ink; border: 1px solid $line; }
-  &.warnb { background: none; color: #ff8a9a; border: 1px solid rgba(255, 46, 77, .5); }
+  font-weight: 700; cursor: pointer; transition: background .15s, border-color .15s, color .15s;
+  &:hover { background: #fff; }
+  &.ghost { background: none; color: $ink; border: 1px solid #34343e; &:hover { background: #1e1e25; border-color: #4a4a56; } }
+  &.warnb { background: none; color: #ff8a9a; border: 1px solid rgba(255, 46, 77, .5); &:hover { background: rgba(255, 46, 77, .1); } }
 }
 
 .ecell {
@@ -38,6 +38,9 @@
 }
 
 .msg { font-size: 14px; color: #7fd99a; min-height: 1.4em; margin: 8px 0 0; }
+.msg:empty { min-height: 0; margin: 0; }
+// 17 red Delete buttons in a column shout; keep them grey until hovered
+.citem .btn.warnb { color: $mute; border-color: $line; &:hover, &:focus-visible { color: #ff8a9a; border-color: rgba(255, 46, 77, .5); } }
 
 dialog {
   margin: auto; // Tailwind preflight removes the browser's centring

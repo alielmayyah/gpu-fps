@@ -1,0 +1,132 @@
+@use 'tokens' as *;
+
+@layer components {
+
+.buy-card-actions { margin-inline-start: auto; align-items: center; }
+.buy-card-selectors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 10px 14px;
+  max-width: 900px;
+  margin-bottom: 16px;
+  @include sm { grid-template-columns: 1fr; }
+}
+@include sm { .buy-card-actions { margin-inline-start: 0; } }
+
+.prctrl {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) auto; gap: 12px 16px; align-items: end;
+  @include md { grid-template-columns: 1fr 1fr; .fld:last-child { grid-column: 1 / -1; } }
+  @include sm { grid-template-columns: 1fr; }
+}
+.warnmsg { color: $gold; }
+
+.prgrid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 18px; align-items: start;
+}
+.prbox { display: grid; gap: 12px; .addhead .btn { background: none; color: $ink; border: 1px solid #34343e; &:hover:not(:disabled) { background: #1e1e25; } } }
+.prl { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 8px; }
+.prlink {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center;
+  padding: 10px 12px; border-radius: 12px; min-height: 56px;
+  border: 1px solid $line; background: $bg2; text-decoration: none; transition: border-color .15s, background .15s;
+  .prt-x { display: grid; gap: 1px; min-width: 0; }
+  b { font-size: 14.5px; color: $ink; }
+  small { font-size: 12px; color: $mute; line-height: 1.3; }
+  .go { width: 15px; height: 15px; color: $mute; align-self: start; }
+  &:hover { border-color: color-mix(in srgb, $acc 55%, transparent); background: color-mix(in srgb, $acc 7%, $bg2); .go { color: $acc; } }
+  &.off { opacity: .45; }
+}
+
+.prchips { display: flex; flex-wrap: wrap; gap: 8px; }
+.prchip {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: $mute;
+  border: 1px solid $line; border-radius: 999px; padding: 5px 12px;
+  b { color: $ink; font-weight: 700; }
+  &.ok { border-color: color-mix(in srgb, #7fd99a 50%, transparent); }
+  &.bad { border-color: rgba(255, 46, 77, .45); }
+}
+.spin {
+  width: 11px; height: 11px; border-radius: 50%; border: 2px solid $line; border-top-color: $acc;
+  animation: prspin .8s linear infinite;
+}
+@keyframes prspin { to { transform: rotate(360deg); } }
+.prnotes { font-size: 14px; margin-top: 12px; }
+
+.prsums { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px; }
+.prsum {
+  @include panel(14px); padding: 12px 16px; display: grid; gap: 2px; min-width: 220px;
+  small { color: $mute; font-size: 12.5px; font-weight: 600; }
+  b { @include display(30px); color: $ink; }
+  span { font-size: 13px; color: $mute; }
+}
+
+.prt {
+  width: 100%; border-collapse: collapse; font-size: 14px;
+  th {
+    position: sticky; top: 0; z-index: 2; background: $bg2; box-shadow: 0 1px 0 $line;
+    text-align: left; font: 700 13px var(--font-sans); padding: 10px 12px; white-space: nowrap;
+  }
+  td { padding: 8px 12px; border-top: 1px solid $line; vertical-align: middle; }
+  tr:first-child td { border-top: 0; }
+  tr:hover td { background: #1b1b22; }
+  .r { text-align: right; }
+  .nw { white-space: nowrap; }
+  a { display: flex; align-items: center; gap: 10px; color: $ink; text-decoration: none; line-height: 1.3; &:hover { text-decoration: underline; } }
+  img { width: 40px; height: 40px; object-fit: contain; border-radius: 6px; background: #fff; flex: none; }
+  small { display: block; font-size: 12px; color: $mute; }
+  @include sm { td:nth-child(3), th:nth-child(3) { display: none; } }
+}
+
+.prctrl.two { grid-template-columns: minmax(0, 1fr) auto; @include md { grid-template-columns: 1fr; .fld:last-child { grid-column: auto; } } }
+.prmore { margin-top: 12px; summary { cursor: pointer; font-weight: 600; color: $ink; } }
+
+// ---------- Upgrade tab ----------
+.upsteps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 16px; align-items: start; }
+.upstep { display: grid; gap: 12px; }
+.uplist {
+  max-height: min(40vh, 340px); align-content: start;
+  // wide screens: several columns of cards so more are visible without scrolling
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); column-gap: 8px;
+  .more { grid-column: 1 / -1; }
+}
+.upn {
+  display: inline-grid; place-items: center; width: 1.25em; height: 1.25em; border-radius: 50%; margin-right: 10px;
+  background: $acc; color: #111; font-size: .85em; vertical-align: .08em;
+}
+.upchosen {
+  display: inline-flex; align-items: center; gap: 7px; font-weight: 700; font-size: 14px; color: $ink;
+  border: 1px solid $line; border-radius: 999px; padding: 4px 12px; max-width: 100%;
+  i { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+  small { color: $mute; font-weight: 500; }
+}
+.uplede { margin: 0 0 14px; max-width: 80ch; }
+.upstats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; @include sm { grid-template-columns: 1fr; gap: 8px; } }
+.upstat {
+  @include panel(14px); padding: 14px 16px; display: grid; gap: 3px;
+  small { color: $mute; font-size: 13px; font-weight: 700; }
+  b { font: 900 clamp(38px, 3.4vw, 54px)/.95 var(--font-display); }
+  span { font-size: 13.5px; color: #d7d7de; }
+  em { font-style: normal; font-weight: 700; color: $ink; }
+}
+.upg {
+  th small { display: block; font-weight: 500; font-size: 11.5px; color: $mute; margin-bottom: 2px; }
+  td { font-size: 19px; min-width: 54px; padding: 6px 6px 7px; line-height: 1.05; }
+  td.v small { display: block; font: 600 11.5px/1.2 var(--font-sans); opacity: .78; margin-bottom: 2px; }
+  td.gn small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 22ch; }
+  td.gn .th-img { width: 34px; height: 51px; border-radius: 5px; }
+  .gap { min-width: 0; width: 4px; padding: 0; background: none; }
+  .ugain { @include display(18px); background: none; min-width: 58px; }
+  @include sm { td { font-size: 17px; min-width: 48px; } }
+}
+.upbuy { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; align-items: start; @include md { grid-template-columns: 1fr; } }
+.fxbox { display: grid; gap: 12px; }
+.fxrow {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: end;
+  .inp { width: 100%; min-width: 0; }
+  &.fxrow2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+.fxeq { font-size: 20px; color: $mute; padding-bottom: 8px; }
+.fxlanded { margin: 0; font-size: 15px; color: #d7d7de; b { color: $ink; } }
+.upsell { display: grid; gap: 12px; }
+}

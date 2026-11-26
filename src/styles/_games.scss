@@ -41,6 +41,8 @@
   text-align: right;
   b { display: block; font: 900 clamp(46px, 6vw, 86px)/.9 var(--font-display); }
   span { font-size: 13px; color: #cfcfd6; font-weight: 600; display: block; }
+  // the full per-card list repeats the grids below: keep the top three
+  span:nth-of-type(n+5) { display: none; }
   @include sm { grid-column: 1 / -1; text-align: left; margin-top: 26px; }
 }
 
@@ -51,6 +53,33 @@
 }
 
 .grids { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 16px; }
+.gsort { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 16px; font-size: 14px; font-weight: 600; }
+
+// cheapest in-stock price under each card's name
+.gprice {
+  margin: -4px 0 12px; min-height: 40px; font-size: 13px; display: grid; gap: 6px;
+  .lp.used { background: none; border-style: dashed; .ic { color: $gold; } small { color: $mute; } }
+  &[hidden] { display: none; }
+  .ic { width: 15px; height: 15px; flex: none; }
+  .lp {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 2px 8px; padding: 7px 10px; border-radius: 10px;
+    background: color-mix(in srgb, #7fd99a 9%, transparent); border: 1px solid color-mix(in srgb, #7fd99a 30%, transparent);
+    color: $ink; text-decoration: none; transition: background .15s;
+    &:hover { background: color-mix(in srgb, #7fd99a 16%, transparent); }
+    .ic { color: #7fd99a; }
+    b { font-size: 15px; font-variant-numeric: tabular-nums; }
+    em { font-style: normal; color: $mute; }
+    small { color: #a9d9b6; font-size: 12px; margin-left: auto; }
+  }
+  .lp.unverified {
+    background: none; border: 1px dashed $line;
+    .ic, small { color: $gold; }
+  }
+  .lp-none, .lp-wait {
+    display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 10px;
+    border: 1px dashed $line; color: $mute;
+  }
+}
 .gpanel h5 {
   margin: 0 0 12px; @include display(20px); @include up; display: flex; align-items: center; gap: 8px;
   small { font: 500 12px var(--font-sans); color: $mute; text-transform: none; margin-left: auto; }

@@ -9,6 +9,8 @@
 @use 'pc';
 @use 'edit';
 @use 'add';
+@use 'prices';
+@use 'ui';
 
 @layer components {
 
@@ -19,17 +21,18 @@ button, input, select { font: inherit; color: inherit; }
 
 .tabp {
   display: none;
-  &.on { display: block; animation: fade .35s ease; }
+  &.on { display: block; animation: fade .25s ease; }
 }
 @keyframes fade {
-  from { opacity: 0; transform: translateY(6px); }
+  from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: none; }
 }
 
 .sec {
-  padding-block: clamp(30px, 4.5vw, 64px);
-  h2 { font-size: clamp(32px, 4.2vw, 54px); margin: 0 0 8px; }
-  h3 { @include display(24px, 1.05); @include up; margin: 34px 0 10px; }
+  padding-block: clamp(20px, 2.4vw, 36px);
+  h2 { font-size: clamp(30px, 2.8vw, 42px); margin: 0 0 6px; }
+  h3 { @include display(24px, 1.05); @include up; margin: 36px 0 12px; display: flex; align-items: center; flex-wrap: wrap; gap: 0 .3em; }
+  h4.subh { @include display(20px, 1.05); @include up; margin: 22px 0 10px; color: #d7d7de; }
 }
 
 // FPS colour bands, shared by table, grids and compare
@@ -72,7 +75,7 @@ button, input, select { font: inherit; color: inherit; }
   &.on { opacity: 1; }
 }
 
-footer { border-top: 1px solid $line; margin-top: clamp(40px, 5vw, 72px); padding-block: 28px; color: $mute; font-size: 14px; }
+footer { border-top: 1px solid $line; margin-top: clamp(32px, 4vw, 56px); padding-block: 24px; color: $mute; font-size: 13px; }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }

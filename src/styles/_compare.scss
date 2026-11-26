@@ -2,7 +2,10 @@
 
 @layer components {
 
-.cmp-ctrl { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; }
+.cmp-ctrl {
+  display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end;
+  @include sm { > .fld { flex: 1 1 100%; } .sel { width: 100%; } }
+}
 .fld { display: grid; gap: 4px; font-size: 13px; color: $mute; font-weight: 600; }
 .sel, .inp {
   @include panel(10px); padding: 0 12px; min-height: 40px; font-size: 15px; color: $ink;
@@ -13,7 +16,7 @@
   display: grid; grid-template-columns: auto 1fr; gap: 6px 22px; align-items: center; margin: 22px 0 8px;
   // only the big number, not bold words in the sentence
   > b { font: 900 clamp(56px, 8vw, 104px)/.9 var(--font-display); }
-  p { margin: 0; font-size: 18px; color: #d7d7de; max-width: 48ch; }
+  p { margin: 0; font-size: 18px; color: #d7d7de; max-width: 48ch; @include sm { font-size: 16px; } }
   @include sm { grid-template-columns: 1fr; }
 }
 
@@ -53,5 +56,6 @@
 .two {
   display: grid; grid-template-columns: 1fr 1fr; gap: 28px;
   @include md { grid-template-columns: 1fr; }
+  > div > p { max-width: 80ch; }
 }
 }

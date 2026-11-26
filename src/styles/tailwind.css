@@ -18,7 +18,7 @@
   --color-z3: #137a63;
   --font-sans: "Barlow", system-ui, sans-serif;
   --font-display: "Big Shoulders Display", Impact, sans-serif;
-  --container-page: 1240px;
+  --container-page: 2400px;
 }
 
 @layer base {
@@ -30,12 +30,14 @@
 }
 
 @layer components {
+  /* fluid: pages use the whole screen; only very wide monitors get a cap */
   .wrap { @apply mx-auto w-full max-w-page; }
   .pad {
-    padding-left: max(5vw, 16px, env(safe-area-inset-left, 0px));
-    padding-right: max(5vw, 16px, env(safe-area-inset-right, 0px));
+    padding-left: max(clamp(16px, 2.6vw, 56px), env(safe-area-inset-left, 0px));
+    padding-right: max(clamp(16px, 2.6vw, 56px), env(safe-area-inset-right, 0px));
   }
   .disp { @apply font-display font-black uppercase; letter-spacing: -.01em; line-height: .95; }
-  .lede { @apply text-mute max-w-[74ch] mb-4.5; }
+  .lede { @apply text-mute max-w-[78ch] mb-5 mt-0; font-size: 15px; }
+  @media (max-width: 600px) { .lede { font-size: 14px; margin-bottom: 16px; } }
   .btns { @apply flex flex-wrap gap-2.5; }
 }
