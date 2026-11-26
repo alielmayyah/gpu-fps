@@ -6,6 +6,8 @@ The page opens on the **Upgrade** tab: pick the card you have and the card you w
 
 The menu shows Upgrade, Buy, Compare, Games and Table; Overview, Add games & cards, Your PC, Edit data and Notes are under **More** (on phones every tab sits in one swipeable row).
 
+The [GitHub Pages site](https://alielmayyah.github.io/gpu-fps/) builds from `main` and includes FPS comparisons and shop search links. Live prices and exchange rates require the local Vite server.
+
 ## Commands
 
 ```sh
