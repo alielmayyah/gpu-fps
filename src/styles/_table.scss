@@ -1,0 +1,57 @@
+@use 'tokens' as *;
+
+@layer components {
+
+// scrolls on its own so the column headings and game names stay pinned
+.mtw {
+  overflow: auto; max-height: min(78vh, 980px); overscroll-behavior: contain;
+  margin-top: 16px; border: 1px solid $line; border-radius: $radius; background: $bg2;
+}
+.best-wrap.mtw { max-height: none; }
+.t { opacity: .5; font-size: .78em; margin-right: 1px; } // the "~" on estimates
+
+.mt {
+  width: 100%; border-collapse: separate; border-spacing: 4px; font-variant-numeric: tabular-nums;
+
+  th {
+    font: 700 13px/1.2 var(--font-sans); color: $ink; text-align: center; padding: 10px 6px 6px;
+    white-space: nowrap; vertical-align: bottom;
+    &.sort { cursor: pointer; user-select: none; &:hover { color: #fff; } }
+    .arr { color: $acc; margin-left: 3px; }
+    .sw { display: block; width: 100%; height: 4px; border-radius: 2px; margin-top: 6px; }
+    &:first-child { text-align: left; left: 0; z-index: 4; }
+  }
+  thead th { position: sticky; top: 0; z-index: 3; background: $bg2; box-shadow: 0 1px 0 $line; }
+
+  td {
+    text-align: center; border-radius: 8px; padding: 9px 8px; @include display(21px);
+    white-space: nowrap; color: #fff; min-width: 62px; transition: transform .15s, filter .15s;
+    &.v:hover { transform: scale(1.06); filter: brightness(1.2); }
+
+    &.gn {
+      text-align: left; position: sticky; left: 0; background: $bg2; z-index: 1;
+      font: 600 15px/1.2 var(--font-sans); padding: 8px 14px 6px 8px; color: $ink; vertical-align: top;
+      width: 1%; min-width: 170px; white-space: normal;
+      @include sm { min-width: 128px; font-size: 13px; .th-img { display: none; } }
+      a { text-decoration: none; display: flex; align-items: center; gap: 10px; }
+      a:hover span:first-of-type { text-decoration: underline; }
+      small { display: block; font-size: 12px; color: $mute; font-weight: 500; }
+    }
+    &.rs {
+      font: 600 14px/1.2 var(--font-sans); color: #d6d6de; background: #1c1c23; min-width: 0; padding: 8px 10px;
+      @include sm { font-size: 12px; padding: 6px; }
+      &.r1 { color: $ink; font-weight: 700; }
+    }
+  }
+  tr.sep td { padding: 0; height: 6px; background: none; min-width: 0; }
+  tfoot td { font: 600 13px var(--font-sans); color: $mute; background: none; padding-top: 8px; }
+}
+
+body.editing .mt td.v {
+  cursor: cell;
+  &:hover { box-shadow: 0 0 0 2px #fff; }
+}
+
+// compare tab's "best setting" table reuses .mt
+.best td { font: 600 14px/1.2 var(--font-sans) !important; padding: 8px 10px !important; }
+}

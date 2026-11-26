@@ -1,0 +1,33 @@
+@use 'tokens' as *;
+
+@layer components {
+
+.cards {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 370px), 1fr)); gap: 16px; margin-top: 20px;
+}
+.card {
+  display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding: 14px; text-decoration: none;
+  background: linear-gradient(160deg, #1b1b22, #121217); border: 1px solid $line; border-radius: $radius;
+  transition: transform .25s, border-color .25s;
+  &:hover { transform: translateY(-3px); border-color: #4a4a56; }
+  h4 { margin: 2px 0; @include display(23px); @include up; }
+  .ps { color: $mute; font-size: 13px; margin: 0 0 8px; }
+  @include sm { grid-template-columns: 80px 1fr; }
+}
+
+.br {
+  display: grid; grid-template-columns: 62px 1fr max-content; align-items: center; gap: 8px; margin: 6px 0;
+  .lab { font-size: 12px; color: $mute; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .v {
+    @include display(21px); text-align: right; white-space: nowrap; min-width: 3.2ch;
+    &.na { font: 500 13px var(--font-sans); color: $mute; }
+  }
+}
+
+.trk { position: relative; height: 11px; background: #24242c; border-radius: 99px; }
+.fill {
+  height: 100%; border-radius: 99px; width: 0; transition: width .8s $ease;
+  &.d { opacity: .5; background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, .3) 0 3px, transparent 3px 7px) !important; }
+}
+.mk { position: absolute; top: -4px; bottom: -4px; width: 2px; background: #fff; opacity: .5; border-radius: 2px; }
+}

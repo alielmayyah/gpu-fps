@@ -1,0 +1,82 @@
+@use 'tokens' as *;
+
+@layer components {
+
+.gchips {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  // phones: one swipeable row instead of a tall block of 15 buttons
+  @include sm { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; margin-inline: -16px; padding-inline: 16px; scrollbar-width: none; button { flex: none; } }
+  button {
+    display: inline-flex; align-items: center; gap: 8px; font: 600 14px var(--font-sans);
+    @include panel(999px); padding: 4px 14px 4px 4px; min-height: 40px; cursor: pointer; transition: background .2s;
+    img, .tp { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; flex: none; background: #2a2a33; }
+    &[aria-pressed=true] { background: $ink; color: #111; border-color: $ink; }
+  }
+}
+
+.banner {
+  position: relative; min-height: clamp(230px, 28vw, 360px); margin-top: 22px;
+  background: #15151b center / cover no-repeat; display: flex; align-items: flex-end;
+  &::after {
+    content: ""; position: absolute; inset: 0;
+    background:
+      linear-gradient(180deg, rgba(11, 11, 14, .15) 0%, rgba(11, 11, 14, .55) 55%, $bg 100%),
+      linear-gradient(90deg, rgba(11, 11, 14, .85) 0%, rgba(11, 11, 14, .2) 70%);
+  }
+  .wrap {
+    position: relative; z-index: 1; display: grid; grid-template-columns: auto 1fr auto; gap: 24px;
+    align-items: end; padding-bottom: 8px;
+    @include sm { grid-template-columns: auto 1fr; }
+  }
+  .poster {
+    width: clamp(104px, 12vw, 160px); box-shadow: 0 20px 50px rgba(0, 0, 0, .7);
+    border: 1px solid rgba(255, 255, 255, .12); transform: translateY(30px);
+    @include sm { transform: translateY(18px); }
+  }
+  h2 { font-size: clamp(38px, 5.6vw, 76px); margin: 0; text-shadow: 0 4px 30px rgba(0, 0, 0, .6); }
+  .sub { margin: 6px 0 0; color: #d0d0d8; font-weight: 600; }
+}
+
+.big {
+  text-align: right;
+  b { display: block; font: 900 clamp(46px, 6vw, 86px)/.9 var(--font-display); }
+  span { font-size: 13px; color: #cfcfd6; font-weight: 600; display: block; }
+  @include sm { grid-column: 1 / -1; text-align: left; margin-top: 26px; }
+}
+
+.gbody {
+  padding-top: 50px;
+  @include sm { padding-top: 20px; }
+  .note { color: #cfcfd8; max-width: 80ch; margin: 0 0 20px; }
+}
+
+.grids { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 16px; }
+.gpanel h5 {
+  margin: 0 0 12px; @include display(20px); @include up; display: flex; align-items: center; gap: 8px;
+  small { font: 500 12px var(--font-sans); color: $mute; text-transform: none; margin-left: auto; }
+}
+
+// 3 × 4 heat grid (resolution × preset); also used by the editor
+%grid5 {
+  display: grid; grid-template-columns: 50px repeat(4, minmax(0, 1fr)); gap: 6px;
+  @include sm { grid-template-columns: 40px repeat(4, minmax(0, 1fr)); gap: 4px; }
+}
+.hm {
+  @extend %grid5;
+  .h { font-size: 12px; color: $mute; font-weight: 600; text-align: center; align-self: end; line-height: 1.2; }
+  .rl { @include display(17px); align-self: center; color: #ddd; }
+}
+.hc {
+  position: relative; border-radius: 10px; padding: 9px 3px 7px; text-align: center; min-height: 58px; color: #fff;
+  display: flex; flex-direction: column; justify-content: center; border: 1px solid rgba(255, 255, 255, .06);
+  transition: transform .15s;
+  &:hover { transform: scale(1.05); }
+  b { font: 800 clamp(18px, 2vw, 26px)/1 var(--font-display); white-space: nowrap; }
+  small { display: block; font-size: 11px; font-weight: 700; opacity: .85; margin-top: 3px; }
+}
+.eg {
+  @extend %grid5; align-items: center;
+  .h { font-size: 12px; color: $mute; font-weight: 600; text-align: center; }
+  .rl { @include display(16px); }
+}
+}

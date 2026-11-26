@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+/* Design tokens: usable as Tailwind utilities (bg-panel, text-mute, font-display…)
+   and as CSS variables (var(--color-panel)) from the Sass partials.
+   `static` keeps every variable in the output even if no utility uses it. */
+@theme static {
+  --color-bg: #0b0b0e;
+  --color-bg2: #131318;
+  --color-panel: #17171d;
+  --color-line: #2a2a33;
+  --color-ink: #f4f4f6;
+  --color-mute: #9a9aa6;
+  --color-acc: #ff2e4d;
+  --color-gold: #ffd27a;
+  --color-z0: #4a1520;
+  --color-z1: #6b4a10;
+  --color-z2: #1d5c36;
+  --color-z3: #137a63;
+  --font-sans: "Barlow", system-ui, sans-serif;
+  --font-display: "Big Shoulders Display", Impact, sans-serif;
+  --container-page: 1240px;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-bg text-ink font-sans antialiased; font-size: 16px; line-height: 1.55; overflow-x: clip; }
+  * { min-width: 0; }
+  :focus-visible { outline: 2px solid var(--color-acc); outline-offset: 2px; }
+  a { color: inherit; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-page; }
+  .pad {
+    padding-left: max(5vw, 16px, env(safe-area-inset-left, 0px));
+    padding-right: max(5vw, 16px, env(safe-area-inset-right, 0px));
+  }
+  .disp { @apply font-display font-black uppercase; letter-spacing: -.01em; line-height: .95; }
+  .lede { @apply text-mute max-w-[74ch] mb-4.5; }
+  .btns { @apply flex flex-wrap gap-2.5; }
+}

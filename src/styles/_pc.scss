@@ -1,0 +1,39 @@
+@use 'tokens' as *;
+
+@layer components {
+
+.pc {
+  display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(20px, 3vw, 40px); align-items: start;
+  @include md { grid-template-columns: 1fr; }
+}
+
+.specs {
+  @include panel; overflow: hidden; margin: 0;
+  div { display: grid; grid-template-columns: 7.5em 1fr; gap: 12px; padding: 11px 18px; border-bottom: 1px solid $line; font-size: 15px; }
+  div:last-child { border-bottom: 0; }
+  dt { color: $mute; font-weight: 600; }
+  dd { margin: 0; font-weight: 600; }
+  .hl { background: linear-gradient(90deg, rgba(255, 46, 77, .16), transparent); }
+}
+
+.verd {
+  display: grid; gap: 12px;
+  div { @include panel(14px); padding: 14px 18px; }
+  b { display: block; @include display(21px, 1.1); @include up; margin-bottom: 4px; }
+  p { margin: 0; color: #cfcfd8; font-size: 15px; }
+}
+
+.tagdl {
+  display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 0;
+  dt { font-weight: 700; }
+  dd { margin: 0; color: #cfcfd8; }
+  @include sm { grid-template-columns: 1fr; }
+}
+
+.cardnotes {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px;
+  h5 { margin: 0 0 6px; @include display(20px); @include up; display: flex; gap: 8px; align-items: center; }
+  p { margin: 0; color: #cfcfd8; font-size: 15px; }
+  .src { margin-top: 8px; }
+}
+}

@@ -1,0 +1,39 @@
+// Shared Sass tokens and mixins. Colours come from the Tailwind @theme in tailwind.css.
+$bg: var(--color-bg);
+$bg2: var(--color-bg2);
+$panel: var(--color-panel);
+$line: var(--color-line);
+$ink: var(--color-ink);
+$mute: var(--color-mute);
+$acc: var(--color-acc);
+$gold: var(--color-gold);
+
+$ease: cubic-bezier(.2, .8, .2, 1);
+$radius: 16px;
+
+// FPS bands: under 30, 30–59, 60–119, 120+
+$zones: (z0: var(--color-z0), z1: var(--color-z1), z2: var(--color-z2), z3: var(--color-z3));
+
+$bp-md: 900px;
+$bp-sm: 600px;
+
+@mixin display($size, $lh: 1) {
+  font: 800 #{$size}/#{$lh} var(--font-display);
+}
+@mixin up { text-transform: uppercase; }
+@mixin md { @media (max-width: $bp-md) { @content; } }
+@mixin sm { @media (max-width: $bp-sm) { @content; } }
+@mixin panel($r: $radius) {
+  background: $panel;
+  border: 1px solid $line;
+  border-radius: $r;
+}
+@mixin striped($a: .07) {
+  background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, $a) 0 4px, transparent 4px 9px) !important;
+}
+@mixin pill-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  @include panel(20px);
+  padding: 3px;
+}

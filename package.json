@@ -1,0 +1,20 @@
+{
+  "name": "gpu-fps",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "GPU FPS comparison: your card vs any upgrade in any game, using the CheckFPS calculator for your CPU and RAM.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "update-checkfps": "node tools/update-checkfps.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.11",
+    "sass-embedded": "^1.89.2",
+    "tailwindcss": "^4.1.11",
+    "vite": "^7.0.6",
+    "vite-plugin-singlefile": "^2.3.0"
+  }
+}

@@ -1,0 +1,48 @@
+@use 'tokens' as *;
+
+@layer components {
+
+.ed {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 18px; align-items: start;
+  .box h4 { margin: 0 0 12px; @include display(22px); @include up; }
+}
+
+.form {
+  display: grid; gap: 12px;
+  .r2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .r4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+}
+
+.btn {
+  background: $ink; color: #111; border: 0; border-radius: 999px; padding: 0 18px; min-height: 40px;
+  font-weight: 700; cursor: pointer; transition: transform .15s;
+  &:hover { transform: translateY(-1px); }
+  &.ghost { background: none; color: $ink; border: 1px solid $line; }
+  &.warnb { background: none; color: #ff8a9a; border: 1px solid rgba(255, 46, 77, .5); }
+}
+
+.ecell {
+  display: grid; gap: 3px;
+  input, select { width: 100%; background: #0f0f13; border: 1px solid $line; border-radius: 8px; }
+  input { padding: 6px 8px; font-size: 15px; text-align: center; }
+  select { padding: 3px; font-size: 12px; color: $mute; }
+}
+
+.clist { display: grid; gap: 8px; }
+.citem {
+  display: grid; grid-template-columns: auto 1fr 5.5em auto auto; gap: 8px; align-items: center;
+  @include sm {
+    grid-template-columns: auto 1fr auto auto;
+    [data-cv] { display: none; }
+  }
+}
+
+.msg { font-size: 14px; color: #7fd99a; min-height: 1.4em; margin: 8px 0 0; }
+
+dialog {
+  margin: auto; // Tailwind preflight removes the browser's centring
+  background: $panel; color: $ink; border: 1px solid $line; border-radius: $radius; padding: 20px; width: min(420px, 92vw);
+  &::backdrop { background: rgba(0, 0, 0, .6); backdrop-filter: blur(3px); }
+  h4 { margin: 0 0 4px; @include display(22px); @include up; }
+}
+}

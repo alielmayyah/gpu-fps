@@ -1,0 +1,57 @@
+@use 'tokens' as *;
+
+@layer components {
+
+.cmp-ctrl { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; }
+.fld { display: grid; gap: 4px; font-size: 13px; color: $mute; font-weight: 600; }
+.sel, .inp {
+  @include panel(10px); padding: 0 12px; min-height: 40px; font-size: 15px; color: $ink;
+}
+.inp[type=color] { padding: 3px; width: 56px; }
+
+.headline {
+  display: grid; grid-template-columns: auto 1fr; gap: 6px 22px; align-items: center; margin: 22px 0 8px;
+  // only the big number, not bold words in the sentence
+  > b { font: 900 clamp(56px, 8vw, 104px)/.9 var(--font-display); }
+  p { margin: 0; font-size: 18px; color: #d7d7de; max-width: 48ch; }
+  @include sm { grid-template-columns: 1fr; }
+}
+
+// dumbbell rows: A dot — gradient — B dot
+.db {
+  display: grid; grid-template-columns: minmax(8em, 13em) 1fr 6.2em; gap: 14px; align-items: center;
+  padding: 9px 0; border-bottom: 1px solid $line;
+  .nm {
+    font-weight: 600; line-height: 1.2; display: flex; align-items: center; gap: 10px;
+    small { display: block; font-weight: 400; color: $mute; font-size: 12px; }
+  }
+  .gain { @include display(20px); text-align: right; white-space: nowrap; }
+  @include sm {
+    grid-template-columns: 1fr 5em;
+    .dtrack { grid-column: 1 / -1; grid-row: 2; }
+  }
+}
+.dtrack {
+  position: relative; height: 28px;
+  .ax { position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: #24242c; }
+  .seg2 { position: absolute; top: 50%; height: 4px; margin-top: -1px; border-radius: 2px; transition: left .7s $ease, width .7s $ease; }
+  .dot {
+    position: absolute; top: 50%; width: 14px; height: 14px; margin: -6px 0 0 -7px; border-radius: 50%;
+    border: 2px solid $bg; transition: left .7s $ease;
+  }
+  .tg { position: absolute; top: 0; bottom: 0; border-left: 2px dashed rgba(255, 255, 255, .35); }
+}
+
+.hits { display: grid; gap: 8px; margin-top: 8px; }
+.hit {
+  display: grid; grid-template-columns: 9em 1fr 5.5em; gap: 12px; align-items: center;
+  .trk { height: 18px; }
+  b { @include display(20px); text-align: right; }
+  @include sm { grid-template-columns: 7em 1fr 4.5em; }
+}
+
+.two {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 28px;
+  @include md { grid-template-columns: 1fr; }
+}
+}
