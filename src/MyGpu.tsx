@@ -1,8 +1,7 @@
 import { useMemo, useState } from 'react'
 import { calculateFps, checkFps, checkFpsCards, checkFpsPresets } from './checkfps'
-import { fpsZone, steamArt } from './results'
+import { fpsZone, safeLink, steamArt } from './results'
 import { RESOLUTIONS, useApp, type Resolution } from './state'
-import './styles/_my-gpu.scss'
 
 const gpu = checkFpsCards.get('rtx-4070-super')
 const cpu = checkFps?.cpus.find(({ slug }) => slug === 'ryzen-7-5800x')
@@ -15,10 +14,15 @@ function normalizeTitle(value: string) {
   return value.toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '').replace(/[^a-z0-9]/g, '')
 }
 
-function GameThumbnail({ app }: { app: number | null }) {
-  return <span className="my-gpu-thumb" aria-hidden="true">{app && <img
-    src={steamArt(app, 'capsule_184x69.jpg')} alt="" loading="lazy" width={64} height={28}
-    onError={event => { event.currentTarget.hidden = true }}
+function GameThumbnail({ app, image }: { app: number | null; image: string | null }) {
+  const steam = app ? steamArt(app, 'capsule_184x69.jpg') : undefined
+  const catalog = safeLink(image)
+  const [failed, setFailed] = useState(0)
+  const sources = [steam, catalog].filter(Boolean)
+  const src = sources[failed]
+  return <span className="my-gpu-thumb" aria-hidden="true">{src && <img
+    src={src} alt="" loading="lazy" width={64} height={28}
+    onError={() => setFailed(index => index + 1)}
   />}</span>
 }
 
@@ -93,7 +97,7 @@ export function MyGpu() {
         </tr></thead>
         <tbody>{shown.map(game => <tr key={game.slug}>
           <th scope="row"><a href={`https://checkfps.io/en/fps-calculator/${encodeURIComponent(game.slug)}/${gpu.slug}`} target="_blank" rel="noopener noreferrer">
-            <GameThumbnail app={game.app} /><span>{game.name}</span>
+            <GameThumbnail app={game.app} image={game.img} /><span>{game.name}</span>
           </a></th>
           {game.fps.map((fps, index) => <td key={RESOLUTIONS[index]}>
             <span className={`my-gpu-fps ${fpsZone(fps)}`}>{fps}{fps >= 500 ? '+' : ''}</span>

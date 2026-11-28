@@ -3,6 +3,7 @@
 @layer components {
   body.t-my-gpu {
     .hero, .bar .cardrow, .bar .ftoggle { display: none; }
+    .bar > .wrap, #my-gpu-panel > .wrap { max-width: 82rem; }
   }
 
   .my-gpu-intro {
@@ -81,9 +82,10 @@
     min-width: 3ch;
     padding: 3px 5px;
     border-radius: 4px;
-    color: #111;
+    color: #fff;
     font-size: 14px;
     font-weight: 750;
     font-variant-numeric: tabular-nums;
+    &.z3 { background: #0f6955; }
   }
 }
