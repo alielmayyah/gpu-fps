@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useState } from 'react'
+import { Fragment, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { CardBadge, FpsLegend, FpsValue, GameArt, Icon, fpsClass } from './ResultComponents'
 import { availableGames, currentCard, fpsAt, fpsDescription, safeLink, steamArt, visibleCards } from './results'
 import { PRESETS, PRESET_SLOTS, RESOLUTIONS, useApp, type Card, type Game, type GpuData, type UiState } from './state'
@@ -9,21 +9,31 @@ const GAME_SORTS = [
   ['fps', 'FPS low → high'], ['fpsd', 'FPS high → low'], ['price', 'Price low → high'], ['name', 'Name'],
 ] as const
 
+export function GameChips({ games, selectedId, onSelect, children }: {
+  games: readonly Game[]
+  selectedId: string | null | undefined
+  onSelect: (game: Game) => void
+  children?: ReactNode
+}) {
+  return <div className="gchips">
+    {games.map(item => <button key={item.id} type="button" aria-pressed={item.id === selectedId} onClick={() => onSelect(item)}>
+      <GameArt game={item} />{item.name}
+    </button>)}
+    {children}
+  </div>
+}
+
 export function GamePicker() {
   const data = useApp(state => state.data)
   const { game, q } = useApp(state => state.ui)
   const updateUi = useApp(state => state.updateUi)
   if (!data) return null
-  return <div className="gchips">
-    {availableGames(data, q).map(item => <button key={item.id} type="button" aria-pressed={item.id === game}
-      onClick={() => {
-        updateUi({ game: item.id })
-        history.replaceState(null, '', '#' + encodeURIComponent(item.id))
-      }}>
-      <GameArt game={item} />{item.name}
-    </button>)}
+  return <GameChips games={availableGames(data, q)} selectedId={game} onSelect={item => {
+    updateUi({ game: item.id })
+    history.replaceState(null, '', '#' + encodeURIComponent(item.id))
+  }}>
     <button type="button" className="addchip" data-go="add">+ Add a game</button>
-  </div>
+  </GameChips>
 }
 
 type Lowest = Awaited<ReturnType<typeof getLowest>>
@@ -57,7 +67,9 @@ function PriceBadge({ card }: { card: Card }) {
   </div>
 }
 
-function GamePanel({ data, game, card, own, hide }: { data: GpuData; game: Game; card: Card; own: Card; hide: boolean }) {
+function GamePanel({ data, game, card, own, hide, children }: {
+  data: GpuData; game: Game; card: Card; own: Card; hide: boolean; children?: ReactNode
+}) {
   return <div className="box gpanel">
     <h5><CardBadge card={card} /><span className="h5n">{card.name} {!/\d\s?GB/i.test(card.name) && <span className="mute">{card.vram}</span>}</span>
       <small>{card === own ? 'yours' : '× = vs yours'}</small></h5>
@@ -78,6 +90,7 @@ function GamePanel({ data, game, card, own, hide }: { data: GpuData; game: Game;
         })}
       </Fragment>)}
     </div>
+    {children}
   </div>
 }
 
@@ -88,12 +101,18 @@ function SourceLinks({ sources }: { sources: [string, string][] }) {
   </Fragment>)
 }
 
-function GameResults({ data, game, ui }: { data: GpuData; game: Game; ui: UiState }) {
+export function GameResults({ data, game, ui, comparison, cardDetails }: {
+  data: GpuData
+  game: Game
+  ui: UiState
+  comparison?: { cards: readonly Card[]; baseline: Card }
+  cardDetails?: (card: Card) => ReactNode
+}) {
   const updateUi = useApp(state => state.updateUi)
   const priceRevision = useApp(state => ui.gsort === 'price' ? state.priceRevision : 0)
-  const own = currentCard(data)
+  const own = comparison?.baseline ?? currentCard(data)
   const cards = useMemo(() => {
-    const cards = visibleCards(data, ui)
+    const cards = comparison ? [...comparison.cards] : visibleCards(data, ui)
     if (ui.gsort === 'name') return cards
     const scores = new Map(cards.map(card => {
       if (ui.gsort === 'price') return [card.id, priceFrom(card.name) ?? Infinity]
@@ -105,7 +124,7 @@ function GameResults({ data, game, ui }: { data: GpuData; game: Game; ui: UiStat
       return [card.id, figures.length ? direction * figures.reduce((sum, fps) => sum + fps, 0) / figures.length : Infinity]
     }))
     return cards.sort((a, b) => scores.get(a.id)! - scores.get(b.id)!)
-  }, [data, game, ui, priceRevision])
+  }, [data, game, ui, priceRevision, comparison])
 
   const baseline = fpsAt(game, own, '1080p', 2, ui.hide)
   const ratios = cards.flatMap(card => {
@@ -135,7 +154,9 @@ function GameResults({ data, game, ui }: { data: GpuData; game: Game; ui: UiStat
       <div className="gsort"><span className="mute">Sort cards</span><span className="seg" role="group" aria-label="Sort cards">
         {GAME_SORTS.map(([sort, label]) => <button key={sort} type="button" aria-pressed={ui.gsort === sort} onClick={() => updateUi({ gsort: sort })}>{label}</button>)}
       </span></div>
-      <div className="grids">{cards.map(card => <GamePanel key={card.id} data={data} game={game} card={card} own={own} hide={ui.hide} />)}</div>
+      <div className="grids">{cards.map(card => <GamePanel key={card.id} data={data} game={game} card={card} own={own} hide={ui.hide}>
+        {cardDetails?.(card)}
+      </GamePanel>)}</div>
       <FpsLegend />
       {!!game.notes?.length && <ul className="notes">{game.notes.map((note, index) => <li key={index}>{note}</li>)}</ul>}
       {model && <p className="src">CheckFPS figures for {model.name}, worked out for your {selectedCpu(data.pc)?.name ?? 'CPU'} and {selectedRam(data.pc)} GB RAM.

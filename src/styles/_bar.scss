@@ -113,4 +113,5 @@ body.copen {
 // resolution and preset now sit inside Compare and Overview themselves
 .bar .gres { display: none !important; }
 body.t-pc, body.t-notes, body.t-edit, body.t-add, body.t-upgrade, body.t-buy { .bar .cardrow, .bar .ftoggle { display: none !important; } }
+body.t-five-card-comparison { .hero, .bar .ctoggle, .bar .ctog { display: none; } }
 }

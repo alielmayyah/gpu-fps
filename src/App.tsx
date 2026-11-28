@@ -5,6 +5,7 @@ import { FpsTable } from './FpsTable'
 import { Upgrade } from './Upgrade'
 import { Compare, Overview } from './Performance'
 import { BuyHeader } from './BuyHeader'
+import { FiveCardComparison } from './FiveCardComparison'
 
 export function App() {
   useLayoutEffect(initializeApp, [])
@@ -28,6 +29,7 @@ export function App() {
           <button type="button" role="tab" data-t="upgrade" data-ic="upgrade">Upgrade</button>
           <button type="button" role="tab" data-t="buy" data-ic="buy">Buy</button>
           <button type="button" role="tab" data-t="compare" data-ic="compare">Compare</button>
+          <button type="button" role="tab" data-t="five-card-comparison" data-ic="gpu" aria-label="5-card comparison">5 GPUs</button>
           <button type="button" role="tab" data-t="games" data-ic="games">Games</button>
           <button type="button" role="tab" data-t="table" data-ic="table">Table</button>
           <div className="more" id="more">
@@ -64,6 +66,8 @@ export function App() {
       <section className="sec pad tabp" data-tab="compare"><div className="wrap">
         <Compare />
       </div></section>
+
+      <div className="tabp" data-tab="five-card-comparison"><FiveCardComparison /></div>
 
       {/* GAMES */}
       <section className="sec pad tabp pb-0" data-tab="games"><div className="wrap">

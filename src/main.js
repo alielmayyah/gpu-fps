@@ -114,7 +114,7 @@ function createController() {
     $('cardToggles').innerHTML=`<span class="mini" role="group" aria-label="Show cards"><button type="button" data-all="1">All</button><button type="button" data-all="0">None</button></span>`+opt.map(c=>`<label class="chk"><input type="checkbox" data-c="${esc(c.id)}" ${st.off[c.id]?'':'checked'}><i style="background:${cssv(c.color)}"></i>${esc(c.name)}</label>`).join('')+`<button type="button" class="addchip sm" data-go="add">+ Add a card</button>`;
     const on=opt.filter(c=>!st.off[c.id]).length;
     $('csum').textContent=`Cards ${on}/${opt.length}`;
-    $('fsum').textContent=`${on} of ${opt.length} cards${st.hide?' · sourced only':''}${st.q?` · “${st.q}”`:''}${document.body.classList.contains('t-overview')||document.body.classList.contains('t-compare')?` · ${st.res} ${SLOT[st.pre]}`:''}`;
+    $('fsum').textContent=`${st.tab==='five-card-comparison'?'Games':`${on} of ${opt.length} cards`}${st.hide?' · sourced only':''}${st.q?` · “${st.q}”`:''}${document.body.classList.contains('t-overview')||document.body.classList.contains('t-compare')?` · ${st.res} ${SLOT[st.pre]}`:''}`;
   }
 
   function prepareCompare(){

@@ -4,7 +4,7 @@ import { z } from 'zod'
 export const RESOLUTIONS = ['1080p', '1440p', '4K'] as const
 export const PRESETS = ['Low', 'Medium', 'High', 'Highest'] as const
 export const PRESET_SLOTS = [0, 1, 2, 3] as const
-export const TABS = ['upgrade', 'buy', 'compare', 'games', 'table', 'overview', 'add', 'pc', 'edit', 'notes'] as const
+export const TABS = ['upgrade', 'buy', 'compare', 'five-card-comparison', 'games', 'table', 'overview', 'add', 'pc', 'edit', 'notes'] as const
 
 const resolution = z.enum(RESOLUTIONS)
 const preset = z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)])
@@ -53,6 +53,7 @@ const uiSchema = z.object({
   tpre: z.union([preset, z.literal('all')]).default(2),
   tab: z.enum([...TABS, 'prices']).default('upgrade'),
   game: id.nullish(),
+  comparisonCards: z.array(id).optional(),
   q: text.default(''),
   sort: z.object({ col: text, dir: z.union([z.literal(-1), z.literal(1)]) }).nullable().default(null),
   A: id.nullable().default(null),
