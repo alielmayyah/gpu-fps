@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from 'react'
 import { calculateFps, checkFps, checkFpsCards, checkFpsPresets } from './checkfps'
 import { fpsZone, safeLink, steamArt } from './results'
 import { RESOLUTIONS, useApp, type Resolution } from './state'
-import { catalogSeries, extraSeriesGames, gameSeries, type GameSeries } from './myGpuSeries'
+import { catalogSeries, extraSeriesGames, gameSeries, seriesAliases, type GameSeries } from './myGpuSeries'
 
 const gpuSlug = 'rtx-4070-super'
 const gpu = checkFpsCards.get(gpuSlug)
@@ -22,7 +22,8 @@ type GameRow = {
   app: number | null
   img: string | null
   series?: GameSeries
-  href: string
+  href: string | null
+  note?: string
   searchable: string
   fps: number[][] | null
   previousFps: number[][] | null
@@ -32,8 +33,8 @@ function searchText(value: string) {
   return value.normalize('NFKD').toLowerCase().replace(/\p{M}/gu, '').replace(/[^a-z0-9]+/g, ' ').trim()
 }
 
-function gameSearch(name: string, slug: string, series = '', aliases = '') {
-  const values = [name, slug, series, aliases].map(searchText).filter(Boolean)
+function gameSearch(name: string, slug: string, series?: GameSeries, aliases = '') {
+  const values = [name, slug, series ?? '', series ? seriesAliases[series] ?? '' : '', aliases].map(searchText).filter(Boolean)
   return [...values, ...values.map(value => value.replaceAll(' ', ''))].join(' ')
 }
 
@@ -54,14 +55,15 @@ function GameThumbnail({ app, image }: { app: number | null; image: string | nul
 }
 
 function GameLink({ game }: { game: GameRow }) {
-  return <a href={game.href} target="_blank" rel="noopener noreferrer">
-    <GameThumbnail app={game.app} image={game.img} /><span>{game.name}</span>
-  </a>
+  const title = <><GameThumbnail app={game.app} image={game.img} /><span>{game.name}</span></>
+  if (!game.href) return <span className="my-gpu-game-name">{title}</span>
+  return <a className="my-gpu-game-name" href={game.href} target="_blank" rel="noopener noreferrer">{title}</a>
 }
 
 function GameCard({ game, preset }: { game: GameRow; preset: number }) {
   return <article className="my-gpu-card">
     <h3 className="my-gpu-title"><GameLink game={game} /></h3>
+    {game.note && <p className="my-gpu-card-note">{game.note}</p>}
     {game.fps ? <table aria-label={`${game.name} FPS estimates`} aria-describedby="my-gpu-method">
       <thead><tr>
         <th scope="col"><span className="sr-only">Resolution</span></th>
@@ -102,11 +104,14 @@ export function MyGpu() {
     const previousScores = previousGpu?.s
     const catalog = checkFps.games.map(game => {
       const details = catalogSeries.get(game.slug)
+      const name = details?.title ?? game.name
       return {
         ...game,
+        name,
+        note: details?.note,
         series: details?.series,
         href: `https://checkfps.io/en/fps-calculator/${encodeURIComponent(game.slug)}/${gpuSlug}`,
-        searchable: gameSearch(game.name, game.slug, details?.series, details?.aliases),
+        searchable: gameSearch(name, game.slug, details?.series, details?.aliases),
         fps: RESOLUTIONS.map((_, index) => checkFpsPresets.map(quality => calculateFps(game, scores, processor, index, quality, memory))),
         previousFps: previousScores
           ? RESOLUTIONS.map((_, index) => checkFpsPresets.map(quality => calculateFps(game, previousScores, processor, index, quality, memory)))
@@ -114,14 +119,17 @@ export function MyGpu() {
       }
     })
     const catalogSlugs = new Set(catalog.map(game => game.slug))
-    const extras = extraSeriesGames.flatMap(([series, games]) => games.map(([slug, name, app, aliases]) => ({
-      slug, name, app, series,
-      img: null,
-      href: `https://store.steampowered.com/app/${app}/`,
-      searchable: gameSearch(name, slug, series, aliases),
-      fps: null,
-      previousFps: null,
-    })))
+    const extras = extraSeriesGames.flatMap(([series, games]) => games.map(([slug, name, source, aliases]) => {
+      const app = typeof source === 'number' ? source : null
+      return {
+        slug, name, app, series,
+        img: null,
+        href: app ? `https://store.steampowered.com/app/${app}/` : typeof source === 'string' ? source : null,
+        searchable: gameSearch(name, slug, series, aliases),
+        fps: null,
+        previousFps: null,
+      }
+    }))
     return [...catalog, ...extras.filter(game => !catalogSlugs.has(game.slug))]
   }, [active])
 
@@ -187,7 +195,7 @@ export function MyGpu() {
       </div>
     </div>
     <p className="my-gpu-method mute" id="my-gpu-method">
-      CheckFPS estimates at native resolution with ray tracing, upscaling, and frame generation off.
+      CheckFPS estimates at native resolution with upscaling and frame generation off.
       {view === 'Cards' && previousGpu && ' The × value compares estimated FPS with your GTX 1050 Ti at the same settings.'}
     </p>
     <span className="sr-only" role="status">{shown.length} games match your search.</span>
@@ -206,7 +214,7 @@ export function MyGpu() {
           {RESOLUTIONS.map(res => <th scope="col" key={res}>{res}</th>)}
         </tr></thead>
         <tbody>{shown.map(game => <tr key={game.slug}>
-          <th scope="row"><GameLink game={game} /></th>
+          <th scope="row"><GameLink game={game} />{game.note && <small className="my-gpu-card-note">{game.note}</small>}</th>
           {RESOLUTIONS.map((resolution, index) => {
             const fps = game.fps?.[index][preset]
             return <td key={resolution}>{fps == null ? <span title="FPS estimate unavailable">—</span>

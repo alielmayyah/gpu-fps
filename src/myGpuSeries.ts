@@ -1,13 +1,39 @@
-export const gameSeries = ['All games', 'DOOM', 'The Elder Scrolls'] as const
+export const gameSeries = [
+  'All games', 'DOOM', 'The Elder Scrolls', 'Grand Theft Auto', 'FIFA / EA Sports FC', 'Call of Duty', 'Battlefield',
+] as const
 export type GameSeries = typeof gameSeries[number]
 
-export const catalogSeries = new Map<string, { series: GameSeries; aliases: string }>([
+export const seriesAliases: Partial<Record<GameSeries, string>> = {
+  'The Elder Scrolls': 'TES',
+  'Grand Theft Auto': 'GTA',
+  'FIFA / EA Sports FC': 'FIFA EA FC EAFC',
+  'Call of Duty': 'COD',
+  Battlefield: 'BF Battle Field',
+}
+
+export const catalogSeries = new Map<string, { series: GameSeries; aliases: string; title?: string; note?: string }>([
   ['doom-eternal', { series: 'DOOM', aliases: 'Ancient Gods Part One Part Two Doom 2020' }],
   ['doom-the-dark-ages', { series: 'DOOM', aliases: 'Doom Dark Ages Doom 2025' }],
   ['oblivion-remastered', { series: 'The Elder Scrolls', aliases: 'TES IV Oblivion remake TES4' }],
+  ['gta-v', { series: 'Grand Theft Auto', title: 'Grand Theft Auto V Enhanced', aliases: 'GTA 5 GTA5 GTAV GTA Online' }],
+  ['gta-vi', { series: 'Grand Theft Auto', aliases: 'GTA 6 GTA6 GTAVI', note: 'Projected PC performance. Rockstar has announced console versions.' }],
+  ['grand-theft-auto-iv-complete-edition', { series: 'Grand Theft Auto', aliases: 'GTA 4 GTA4 GTAIV Episodes from Liberty City The Lost and Damned The Ballad of Gay Tony' }],
+  ['fifa-24', { series: 'FIFA / EA Sports FC', aliases: 'FIFA 24 FIFA24 FC24' }],
+  ['ea-sports-fc-26', { series: 'FIFA / EA Sports FC', aliases: 'FIFA 26 FIFA26 FC26' }],
+  ['ea-sports-fc-27', { series: 'FIFA / EA Sports FC', aliases: 'FIFA 27 FIFA27 FC27' }],
+  ['call-of-duty-mw3', { series: 'Call of Duty', aliases: 'MW3 MWIII Modern Warfare 3 2023' }],
+  ['call-of-duty-mw2', { series: 'Call of Duty', aliases: 'MW2 MWII Modern Warfare 2 2022' }],
+  ['call-of-duty-warzone', { series: 'Call of Duty', aliases: 'WZ Warzone 2 Warzone 2.0' }],
+  ['call-of-duty-black-ops-6', { series: 'Call of Duty', aliases: 'BO6 Black Ops VI' }],
+  ['call-of-duty-black-ops-cold-war', { series: 'Call of Duty', aliases: 'BOCW Black Ops Cold War BOCW2020' }],
+  ['call-of-duty-black-ops-7', { series: 'Call of Duty', aliases: 'BO7 Black Ops VII' }],
+  ['call-of-duty-modern-warfare-4', { series: 'Call of Duty', aliases: 'MW4 MWIV Modern Warfare IV' }],
+  ['battlefield-2042', { series: 'Battlefield', aliases: 'BF2042' }],
+  ['battlefield-v', { series: 'Battlefield', aliases: 'Battlefield 5 BF5 BFV' }],
+  ['battlefield-6', { series: 'Battlefield', aliases: 'BF6 Battlefield VI' }],
 ])
 
-type ExtraGame = [slug: string, name: string, app: number, aliases: string]
+type ExtraGame = [slug: string, name: string, source: number | string | null, aliases?: string]
 export const extraSeriesGames: [series: GameSeries, games: ExtraGame[]][] = [
   ['DOOM', [
     ['doom-doom-ii', 'DOOM + DOOM II', 2280, 'Doom 1993 Doom 2 1994 Ultimate Doom Final Doom Master Levels Legacy of Rust'],
@@ -27,5 +53,65 @@ export const extraSeriesGames: [series: GameSeries, games: ExtraGame[]][] = [
     ['elder-scrolls-skyrim-se', 'Skyrim Special Edition', 489830, 'TES V Skyrim SE Anniversary Edition AE Dawnguard Hearthfire Dragonborn'],
     ['elder-scrolls-skyrim-vr', 'Skyrim VR', 611670, 'TES V virtual reality'],
     ['elder-scrolls-online', 'The Elder Scrolls Online', 306130, 'ESO Tamriel Unlimited'],
+  ]],
+  ['Grand Theft Auto', [
+    ['gta-1997', 'Grand Theft Auto (1997)', 'https://www.rockstargames.com/games/gta', 'GTA 1 GTA1 London 1969 London 1961'],
+    ['gta-2', 'Grand Theft Auto 2', 'https://www.rockstargames.com/games/gta2', 'GTA2 GTA II'],
+    ['gta-3', 'Grand Theft Auto III', 'https://www.rockstargames.com/games/gta3', 'GTA 3 GTA3 GTAIII'],
+    ['gta-vice-city', 'Grand Theft Auto: Vice City', 'https://www.rockstargames.com/games/vicecity', 'GTAVC'],
+    ['gta-san-andreas', 'Grand Theft Auto: San Andreas', 'https://www.rockstargames.com/games/sanandreas', 'GTASA'],
+    ['gta-3-definitive', 'Grand Theft Auto III – The Definitive Edition', 1546970, 'GTA 3 GTA3 Remaster Trilogy'],
+    ['gta-vice-city-definitive', 'Grand Theft Auto: Vice City – The Definitive Edition', 1546990, 'GTAVC Remaster Trilogy'],
+    ['gta-san-andreas-definitive', 'Grand Theft Auto: San Andreas – The Definitive Edition', 1547000, 'GTASA Remaster Trilogy'],
+    ['gta-v-legacy', 'Grand Theft Auto V Legacy', 271590, 'GTA 5 GTA5 GTAV GTA Online Original'],
+  ]],
+  ['FIFA / EA Sports FC', [
+    ['fifa-11', 'FIFA 11', null],
+    ['fifa-12', 'FIFA 12', null],
+    ['fifa-13', 'FIFA 13', null],
+    ['fifa-14', 'FIFA 14', null],
+    ['fifa-15', 'FIFA 15', null],
+    ['fifa-16', 'FIFA 16', null],
+    ['fifa-17', 'FIFA 17', null],
+    ['fifa-18', 'FIFA 18', null],
+    ['fifa-19', 'FIFA 19', null],
+    ['fifa-20', 'FIFA 20', null],
+    ['fifa-21', 'FIFA 21', null],
+    ['fifa-22', 'FIFA 22', null],
+    ['fifa-23', 'FIFA 23', 'https://www.ea.com/ea-originals/news/pitch-notes-fifa-23-pc-faq'],
+    ['ea-sports-fc-25', 'EA Sports FC 25', 2669320, 'FIFA 25 FIFA25 FC25'],
+  ]],
+  ['Call of Duty', [
+    ['call-of-duty-2003', 'Call of Duty (2003)', 2620, 'COD 1 COD1'],
+    ['call-of-duty-united-offensive', 'Call of Duty: United Offensive', 2640, 'COD UO'],
+    ['call-of-duty-2', 'Call of Duty 2', 2630, 'COD2 COD II'],
+    ['call-of-duty-4-modern-warfare', 'Call of Duty 4: Modern Warfare (2007)', 7940, 'COD4 MW1'],
+    ['call-of-duty-world-at-war', 'Call of Duty: World at War', 10090, 'WAW COD5'],
+    ['call-of-duty-modern-warfare-2-2009', 'Call of Duty: Modern Warfare 2 (2009)', 10180, 'MW2 MWII original'],
+    ['call-of-duty-black-ops', 'Call of Duty: Black Ops', 42700, 'BO1 Black Ops 1'],
+    ['call-of-duty-modern-warfare-3-2011', 'Call of Duty: Modern Warfare 3 (2011)', 115300, 'MW3 MWIII original'],
+    ['call-of-duty-black-ops-2', 'Call of Duty: Black Ops II', 202970, 'BO2 Black Ops 2'],
+    ['call-of-duty-ghosts', 'Call of Duty: Ghosts', 209160],
+    ['call-of-duty-advanced-warfare', 'Call of Duty: Advanced Warfare', 209650, 'COD AW'],
+    ['call-of-duty-black-ops-3', 'Call of Duty: Black Ops III', 311210, 'BO3 Black Ops 3'],
+    ['call-of-duty-infinite-warfare', 'Call of Duty: Infinite Warfare', 292730, 'COD IW'],
+    ['call-of-duty-modern-warfare-remastered', 'Call of Duty: Modern Warfare Remastered', 393080, 'MWR COD4 Remaster'],
+    ['call-of-duty-wwii', 'Call of Duty: WWII', 476600, 'COD WW2 World War 2'],
+    ['call-of-duty-black-ops-4', 'Call of Duty: Black Ops 4', null, 'BO4 Black Ops IV'],
+    ['call-of-duty-modern-warfare-2019', 'Call of Duty: Modern Warfare (2019)', 2000950, 'MW 2019 MW1'],
+    ['call-of-duty-modern-warfare-2-remastered', 'Call of Duty: Modern Warfare 2 Campaign Remastered', 'https://www.callofduty.com/mw2campaignremastered', 'MW2CR MW2 Remaster'],
+    ['call-of-duty-vanguard', 'Call of Duty: Vanguard', 1985820],
+  ]],
+  ['Battlefield', [
+    ['battlefield-1942', 'Battlefield 1942', null, 'BF1942'],
+    ['battlefield-vietnam', 'Battlefield Vietnam', null, 'BF Vietnam BFV'],
+    ['battlefield-2', 'Battlefield 2', null, 'BF2 Battlefield II'],
+    ['battlefield-2142', 'Battlefield 2142', null, 'BF2142'],
+    ['battlefield-bad-company-2', 'Battlefield: Bad Company 2', null, 'BFBC2 BC2'],
+    ['battlefield-3', 'Battlefield 3', 1238820, 'BF3 Battlefield III'],
+    ['battlefield-4', 'Battlefield 4', 1238860, 'BF4 Battlefield IV'],
+    ['battlefield-hardline', 'Battlefield Hardline', 1238880, 'BFH'],
+    ['battlefield-1', 'Battlefield 1', 1238840, 'BF1 Battlefield I'],
+    ['battlefield-redsec', 'Battlefield REDSEC', 3028330, 'BF6 REDSEC Red Sec'],
   ]],
 ]

@@ -50,6 +50,7 @@
   .my-gpu-discovery {
     margin-top: 20px;
     > :first-child { flex: 1 1 250px; max-width: 570px; }
+    .seg { flex-wrap: wrap; }
   }
 
   .my-gpu-search-row {
@@ -86,7 +87,7 @@
       overflow-wrap: anywhere;
     }
 
-    a { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .my-gpu-game-name { display: flex; align-items: center; gap: 10px; text-decoration: none; }
     a:hover { text-decoration: underline; }
     .my-gpu-thumb { display: block; width: 80px; height: 34px; }
     table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 5px; }
@@ -110,6 +111,13 @@
     background: $bg2;
     color: $mute;
     font-size: 14px;
+  }
+
+  .my-gpu-card-note {
+    display: block;
+    margin: 0 2px 6px;
+    color: $mute;
+    font-size: 13px;
   }
 
   .my-gpu-tile {
@@ -149,7 +157,7 @@
     tbody tr:hover, tbody tr:focus-within { background: $bg2; }
     tr > :first-child { text-align: left; padding-inline-start: clamp(9px, 1.5vw, 18px); }
     tr > :not(:first-child) { text-align: center; width: 13%; }
-    a { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+    .my-gpu-game-name { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
     a:hover { text-decoration: underline; }
   }
 
