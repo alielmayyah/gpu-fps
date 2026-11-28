@@ -4,11 +4,25 @@ import { fpsZone, safeLink, steamArt } from './results'
 import { RESOLUTIONS, useApp, type Resolution } from './state'
 
 const gpu = checkFpsCards.get('rtx-4070-super')
+const previousGpu = checkFpsCards.get('gtx-1050-ti')
 const cpu = checkFps?.cpus.find(({ slug }) => slug === 'ryzen-7-5800x')
 const memory = 32
 const presets = ['Low', 'Medium', 'High', 'Ultra'] as const
 const sortOptions = ['Catalog order', 'Title A–Z', ...RESOLUTIONS] as const
+const views = ['Cards', 'List'] as const
+const pageSize = 36
 type Sort = typeof sortOptions[number]
+type View = typeof views[number]
+
+type GameRow = {
+  slug: string
+  name: string
+  app: number | null
+  img: string | null
+  searchable: string
+  fps: number[][]
+  previousFps: number[][] | null
+}
 
 function normalizeTitle(value: string) {
   return value.toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '').replace(/[^a-z0-9]/g, '')
@@ -26,21 +40,60 @@ function GameThumbnail({ app, image }: { app: number | null; image: string | nul
   />}</span>
 }
 
+function GameLink({ game }: { game: GameRow }) {
+  return <a href={`https://checkfps.io/en/fps-calculator/${encodeURIComponent(game.slug)}/rtx-4070-super`} target="_blank" rel="noopener noreferrer">
+    <GameThumbnail app={game.app} image={game.img} /><span>{game.name}</span>
+  </a>
+}
+
+function GameCard({ game, preset }: { game: GameRow; preset: number }) {
+  return <article className="my-gpu-card">
+    <h3 className="my-gpu-title"><GameLink game={game} /></h3>
+    <table aria-label={`${game.name} FPS estimates`} aria-describedby="my-gpu-method">
+      <thead><tr>
+        <th scope="col"><span className="sr-only">Resolution</span></th>
+        {presets.map(name => <th key={name} scope="col">{name}</th>)}
+      </tr></thead>
+      <tbody>{game.fps.map((values, index) => {
+        const resolution = RESOLUTIONS[index]
+        return <tr key={resolution}>
+          <th scope="row">{resolution}</th>
+          {values.map((fps, slot) => {
+            const oldFps = game.previousFps?.[index][slot]
+            return <td key={presets[slot]}>
+              <div className={`my-gpu-tile ${fpsZone(fps)}${slot === preset ? ' selected' : ''}`}>
+                <strong><span aria-hidden="true">~</span>{fps}{fps >= 500 ? '+' : ''}</strong>
+                {oldFps != null && <small>{(fps / oldFps).toFixed(1)}×</small>}
+              </div>
+            </td>
+          })}
+        </tr>
+      })}</tbody>
+    </table>
+  </article>
+}
+
 export function MyGpu() {
   const active = useApp(state => state.ui.tab === 'my-gpu')
   const [query, setQuery] = useState('')
   const [preset, setPreset] = useState(2)
   const [sort, setSort] = useState<Sort>('Catalog order')
-  const rows = useMemo(() => {
+  const [view, setView] = useState<View>('Cards')
+  const [limit, setLimit] = useState(pageSize)
+  const rows = useMemo<GameRow[]>(() => {
     if (!active || !checkFps || !gpu || !cpu) return []
     const scores = gpu.s
     const processor = cpu
+    const previousScores = previousGpu?.s
     return checkFps.games.map(game => ({
       ...game,
       searchable: normalizeTitle(game.name),
-      fps: RESOLUTIONS.map((_, index) => calculateFps(game, scores, processor, index, checkFpsPresets[preset], memory)),
+      fps: RESOLUTIONS.map((_, index) => checkFpsPresets.map(quality => calculateFps(game, scores, processor, index, quality, memory))),
+      previousFps: previousScores
+        ? RESOLUTIONS.map((_, index) => checkFpsPresets.map(quality => calculateFps(game, previousScores, processor, index, quality, memory)))
+        : null,
     }))
-  }, [active, preset])
+  }, [active])
 
   if (!active) return null
   if (!gpu || !cpu || !checkFps || !rows.length) {
@@ -51,10 +104,10 @@ export function MyGpu() {
   const shown = rows.filter(game => game.searchable.includes(search))
   const resolutionIndex = RESOLUTIONS.indexOf(sort as Resolution)
   if (sort === 'Title A–Z') shown.sort((a, b) => a.name.localeCompare(b.name))
-  if (resolutionIndex >= 0) shown.sort((a, b) => b.fps[resolutionIndex] - a.fps[resolutionIndex] || a.name.localeCompare(b.name))
+  if (resolutionIndex >= 0) shown.sort((a, b) => b.fps[resolutionIndex][preset] - a.fps[resolutionIndex][preset] || a.name.localeCompare(b.name))
 
-  const at4K60 = shown.filter(game => game.fps[2] >= 60).length
-  const at4K144 = shown.filter(game => game.fps[2] >= 144).length
+  const at4K60 = shown.filter(game => game.fps[2][preset] >= 60).length
+  const at4K144 = shown.filter(game => game.fps[2][preset] >= 144).length
 
   return <>
     <div className="my-gpu-intro">
@@ -64,17 +117,17 @@ export function MyGpu() {
         <p className="mute">Ryzen 7 5800X · 32 GB DDR4-3200 · 4K 144 Hz display</p>
       </div>
       <dl className="my-gpu-metrics">
-        <div><dt>Games shown</dt><dd>{shown.length}</dd></div>
+        <div><dt>Games matched</dt><dd>{shown.length}</dd></div>
         <div><dt>60+ FPS at 4K</dt><dd>{at4K60}</dd></div>
         <div><dt>144+ FPS at 4K</dt><dd>{at4K144}</dd></div>
       </dl>
     </div>
     <div className="my-gpu-controls">
       <label className="fld">Search {rows.length} games
-        <input className="inp" type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search by title" />
+        <input className="inp" type="search" value={query} onChange={event => { setQuery(event.target.value); setLimit(pageSize) }} placeholder="Search by title" />
       </label>
       <div className="fld">
-        <span id="my-gpu-preset">Graphics preset</span>
+        <span id="my-gpu-preset">{view === 'Cards' ? 'Preset for ranking and totals' : 'Graphics preset'}</span>
         <div className="seg" role="group" aria-labelledby="my-gpu-preset">
           {presets.map((name, index) => <button key={name} type="button" aria-pressed={preset === index} onClick={() => setPreset(index)}>{name}</button>)}
         </div>
@@ -84,26 +137,40 @@ export function MyGpu() {
           {sortOptions.map(option => <option key={option} value={option}>{RESOLUTIONS.some(res => res === option) ? `${option} FPS, highest first` : option}</option>)}
         </select>
       </label>
+      <div className="fld my-gpu-view">
+        <span id="my-gpu-view-label">View</span>
+        <div className="seg" role="group" aria-labelledby="my-gpu-view-label">
+          {views.map(option => <button key={option} type="button" aria-pressed={view === option} onClick={() => setView(option)}>{option}</button>)}
+        </div>
+      </div>
     </div>
     <p className="my-gpu-method mute" id="my-gpu-method">
-      Estimated FPS at native resolution with ray tracing, upscaling, and frame generation off. Game links open the corresponding CheckFPS estimate.
+      CheckFPS estimates at native resolution with ray tracing, upscaling, and frame generation off.
+      {view === 'Cards' && previousGpu && ' The × value compares estimated FPS with your GTX 1050 Ti at the same settings.'}
     </p>
     <span className="sr-only" role="status">{shown.length} games match your search.</span>
-    {shown.length ? <div className="my-gpu-results">
+    {!shown.length ? <p className="box">No games match “{query.trim()}”.</p> : view === 'Cards' ? <>
+      <div className="my-gpu-cards">
+        {shown.slice(0, limit).map(game => <GameCard key={game.slug} game={game} preset={preset} />)}
+      </div>
+      <div className="my-gpu-pagination">
+        <span className="mute">Showing {Math.min(limit, shown.length)} of {shown.length} games</span>
+        {shown.length > limit && <button className="btn ghost sm" type="button" onClick={() => setLimit(limit + pageSize)}>Show more games</button>}
+      </div>
+    </> : <div className="my-gpu-results">
       <table aria-label={`${presets[preset]} preset FPS estimates`} aria-describedby="my-gpu-method">
         <thead><tr>
           <th scope="col">Game</th>
           {RESOLUTIONS.map(res => <th scope="col" key={res}>{res}</th>)}
         </tr></thead>
         <tbody>{shown.map(game => <tr key={game.slug}>
-          <th scope="row"><a href={`https://checkfps.io/en/fps-calculator/${encodeURIComponent(game.slug)}/${gpu.slug}`} target="_blank" rel="noopener noreferrer">
-            <GameThumbnail app={game.app} image={game.img} /><span>{game.name}</span>
-          </a></th>
-          {game.fps.map((fps, index) => <td key={RESOLUTIONS[index]}>
-            <span className={`my-gpu-fps ${fpsZone(fps)}`}>{fps}{fps >= 500 ? '+' : ''}</span>
-          </td>)}
+          <th scope="row"><GameLink game={game} /></th>
+          {game.fps.map((values, index) => {
+            const fps = values[preset]
+            return <td key={RESOLUTIONS[index]}><span className={`my-gpu-fps ${fpsZone(fps)}`}>{fps}{fps >= 500 ? '+' : ''}</span></td>
+          })}
         </tr>)}</tbody>
       </table>
-    </div> : <p className="box">No games match “{query.trim()}”.</p>}
+    </div>}
   </>
 }
