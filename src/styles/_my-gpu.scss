@@ -37,15 +37,30 @@
     dd { @include display(30px); margin: 0 0 5px; }
   }
 
-  .my-gpu-controls {
+  .my-gpu-discovery, .my-gpu-controls {
     display: flex;
     align-items: end;
     flex-wrap: wrap;
     gap: 12px 20px;
-    margin-block: 20px 12px;
+    margin-block: 14px 12px;
 
-    > :first-child { flex: 1 1 220px; max-width: 420px; }
     .seg { width: max-content; max-width: 100%; }
+  }
+
+  .my-gpu-discovery {
+    margin-top: 20px;
+    > :first-child { flex: 1 1 250px; max-width: 570px; }
+  }
+
+  .my-gpu-search-row {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    .inp { flex: 1; min-height: 42px; }
+    .btn:disabled { opacity: .55; cursor: default; }
+  }
+
+  .my-gpu-controls {
     .my-gpu-view { margin-inline-start: auto; }
     @include sm { .my-gpu-view { margin-inline-start: 0; } }
   }
@@ -86,6 +101,15 @@
       tbody th { font-size: 15px; }
       thead th { font-size: 12px; }
     }
+  }
+
+  .my-gpu-no-estimate {
+    margin: 0 2px 3px;
+    padding: 12px;
+    border-radius: 8px;
+    background: $bg2;
+    color: $mute;
+    font-size: 14px;
   }
 
   .my-gpu-tile {
