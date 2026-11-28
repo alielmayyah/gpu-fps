@@ -1,0 +1,89 @@
+@use 'tokens' as *;
+
+@layer components {
+  body.t-my-gpu {
+    .hero, .bar .cardrow, .bar .ftoggle { display: none; }
+  }
+
+  .my-gpu-intro {
+    @include panel;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 20px 32px;
+    padding: clamp(16px, 3vw, 32px);
+    background: linear-gradient(130deg, $panel, $bg2);
+
+    p { margin: 0; }
+    .my-gpu-name {
+      margin-bottom: 8px;
+      font-size: clamp(18px, 2.5vw, 27px);
+      font-weight: 700;
+
+      span { color: $mute; font-size: 14px; white-space: nowrap; }
+    }
+  }
+
+  .my-gpu-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 22px;
+    margin: 0;
+
+    > div { display: flex; flex-direction: column-reverse; }
+    dt { color: $mute; font-size: 14px; }
+    dd { @include display(30px); margin: 0 0 5px; }
+  }
+
+  .my-gpu-controls {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin-block: 20px 12px;
+
+    > :first-child { flex: 1 1 220px; max-width: 420px; }
+    .seg { width: max-content; max-width: 100%; }
+  }
+
+  .my-gpu-method { margin: 0 0 14px; font-size: 14px; }
+
+  .my-gpu-results {
+    @include panel;
+    overflow: hidden;
+
+    table { width: 100%; border-collapse: collapse; }
+    :is(th, td) { padding: 8px clamp(5px, 1.2vw, 14px); }
+    thead { background: $bg2; }
+    tbody tr { border-top: 1px solid $line; }
+    tbody tr:hover, tbody tr:focus-within { background: $bg2; }
+    tr > :first-child { text-align: left; padding-inline-start: clamp(9px, 1.5vw, 18px); }
+    tr > :not(:first-child) { text-align: center; width: 13%; }
+    a { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  }
+
+  .my-gpu-thumb {
+    width: 64px;
+    height: 28px;
+    flex: none;
+    overflow: hidden;
+    border-radius: 4px;
+    background: $bg2;
+
+    img { width: 100%; height: 100%; object-fit: cover; }
+    @include sm { display: none; }
+  }
+
+  .my-gpu-fps {
+    display: inline-block;
+    min-width: 3ch;
+    padding: 3px 5px;
+    border-radius: 4px;
+    color: #111;
+    font-size: 14px;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+  }
+}

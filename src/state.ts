@@ -4,7 +4,7 @@ import { z } from 'zod'
 export const RESOLUTIONS = ['1080p', '1440p', '4K'] as const
 export const PRESETS = ['Low', 'Medium', 'High', 'Highest'] as const
 export const PRESET_SLOTS = [0, 1, 2, 3] as const
-export const TABS = ['upgrade', 'buy', 'compare', 'five-card-comparison', 'games', 'table', 'overview', 'add', 'pc', 'edit', 'notes'] as const
+export const TABS = ['my-gpu', 'upgrade', 'buy', 'compare', 'five-card-comparison', 'games', 'table', 'overview', 'add', 'pc', 'edit', 'notes'] as const
 
 const resolution = z.enum(RESOLUTIONS)
 const preset = z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)])

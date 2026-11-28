@@ -1,6 +1,7 @@
 import { useLayoutEffect } from 'react'
 import { initializeApp } from './main.js'
 import { GameDetails, GamePicker } from './Games'
+import { MyGpu } from './MyGpu'
 import { FpsTable } from './FpsTable'
 import { Upgrade } from './Upgrade'
 import { Compare, Overview } from './Performance'
@@ -26,6 +27,7 @@ export function App() {
 
       <div className="bar pad"><div className="wrap">
         <nav className="tabs" role="tablist" aria-label="Sections" id="tabs">
+          <button type="button" role="tab" data-t="my-gpu" data-ic="gpu" aria-controls="my-gpu-panel" id="my-gpu-tab">MY GPU</button>
           <button type="button" role="tab" data-t="upgrade" data-ic="upgrade">Upgrade</button>
           <button type="button" role="tab" data-t="buy" data-ic="buy">Buy</button>
           <button type="button" role="tab" data-t="compare" data-ic="compare">Compare</button>
@@ -70,6 +72,10 @@ export function App() {
       <div className="tabp" data-tab="five-card-comparison"><FiveCardComparison /></div>
 
       {/* GAMES */}
+      <section className="sec pad tabp" data-tab="my-gpu" id="my-gpu-panel" role="tabpanel" aria-labelledby="my-gpu-tab"><div className="wrap">
+        <MyGpu />
+      </div></section>
+
       <section className="sec pad tabp pb-0" data-tab="games"><div className="wrap">
         <h2 className="disp">Game by game</h2>
         <p className="lede">Pick a game to see every card at every resolution and preset, with notes and sources.</p>
